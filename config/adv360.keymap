@@ -79,8 +79,8 @@
       display-name = "MouseBeta";
       bindings = <
         &kp EQUAL        &kp N1           &kp N2           &kp N3           &kp N4           &kp N5           &none               &mo 3            &kp N6           &kp N7           &mkp MB3         &kp N9           &kp N0           &kp MINUS
-        &kp TAB          &kp Q            &kp W            &kp E            &msc SCRL_UP     &kp T            &none               &none            &mkp MB1         &mkp MB1         &mmv MOVE_UP     &mkp MB2         &kp P            &kp BSLH
-        &kp ESC          &kp A            &kp S            &kp D            &msc SCRL_DOWN   &kp G            &none               &kp LGUI         &kp LALT         &kp LCTRL        &kp RGUI            &none            &kp H            &mmv MOVE_LEFT   &mmv MOVE_DOWN   &mmv MOVE_RIGHT  &kp SEMI         &kp SQT
+        &kp TAB          &kp Q            &kp W            &kp E            &kp R            &kp T            &none               &none            &msc SCRL_UP     &mkp MB1         &mmv MOVE_UP     &mkp MB2         &kp P            &kp BSLH
+        &kp ESC          &kp A            &kp S            &kp D            &kp F            &kp G            &none               &kp LGUI         &kp LALT         &kp LCTRL        &kp RGUI            &none            &msc SCRL_DOWN   &mmv MOVE_LEFT   &mmv MOVE_DOWN   &mmv MOVE_RIGHT  &kp SEMI         &kp SQT
         &kp LSHFT        &kp Z            &kp X            &kp C            &kp V            &kp B               &kp HOME         &kp PG_UP           &mkp MB1         &kp M            &kp COMMA        &kp K_APP        &kp FSLH         &kp RSHFT
         &kp LCTRL        &kp GRAVE        &kp CAPS         &kp LEFT         &kp RIGHT           &kp BSPC         &kp DEL          &kp END          &kp PG_DN        &kp ENTER        &kp SPACE           &kp DOWN         &kp UP           &kp LBKT         &kp RBKT         &mo 2
       >;
