@@ -3,6 +3,7 @@
 #   bin/local.sh                 build left half, then flash it and reset Clique's stored keymap
 #   bin/local.sh build [left|right]
 #   bin/local.sh flash [left|right]
+#   bin/local.sh reset           clear Studio keymap overrides on the left half, then verify
 #   bin/local.sh verify          compare build/last-dump (live keymap) with config/adv360.keymap
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -57,22 +58,27 @@ flash() {
   [ "$side" = left ] || return 0
   wait_for 60 bash -c "ls /dev/cu.usbmodem* >/dev/null 2>&1" || { echo "Keyboard serial port didn't appear" >&2; exit 1; }
 
-  # Keymap overrides saved by Clique/Studio would mask the new keymap; clear them (BT pairings are kept).
+  reset
+}
+
+# Keymap overrides saved by Clique/Studio would mask the new keymap; clear them (BT pairings are kept).
+reset() {
   [ -f "$DUMP_TOOL/dist/dump.mjs" ] || (cd "$DUMP_TOOL" && npm run -s build)
   sleep 5 # Studio RPC isn't ready immediately after boot
   local port
   port=$(ls /dev/cu.usbmodem* | head -1)
-  echo "Resetting stored keymap. Press &studio_unlock (Mod + Esc) when asked."
+  echo "Resetting stored keymap..."
+  rm -f "$ROOT/build/last-dump/layout-dump.json"
   node "$DUMP_TOOL/dist/dump.mjs" --reset-keymap "$port" "$ROOT/build/last-dump" 2>&1 |
-    grep -v -E 'AbortError|DOMException|^\s+at '
-  [ -f "$ROOT/build/last-dump/layout-dump.json" ] || { echo "Keymap reset failed" >&2; exit 1; }
+    grep --line-buffered -v -E 'AbortError|DOMException|^\s+at ' || true
+  [ -f "$ROOT/build/last-dump/layout-dump.json" ] || { echo "Keymap reset failed; retry with: bin/local.sh reset" >&2; exit 1; }
   verify
 }
 
 # Compare the keyboard's live bindings (from the post-reset dump) against config/adv360.keymap.
 verify() {
   node "$DUMP_TOOL/src/to-keymap.mjs" "$ROOT/build/last-dump/layout-dump.json" "$ROOT/build/last-dump/live.keymap" >/dev/null 2>&1
-  bindings() { awk '/bindings = </{f=1;l="";next} f&&/>;/{f=0;$0=l;$1=$1;print;next} f{l=l" "$0}' "$1"; }
+  bindings() { awk '/bindings = <[[:space:]]*$/{f=1;l="";next} f&&/>;/{f=0;$0=l;$1=$1;print;next} f{l=l" "$0}' "$1"; }
   if diff <(bindings "$ROOT/config/adv360.keymap") <(bindings "$ROOT/build/last-dump/live.keymap") >/dev/null; then
     echo "Verified: keyboard keymap matches config/adv360.keymap"
   else
@@ -84,6 +90,7 @@ verify() {
 case "${1:-all}" in
   build) build "${2:-left}" ;;
   flash) flash "${2:-left}" ;;
+  reset) reset ;;
   verify) verify ;;
   all) build left && flash left ;;
   *) echo "usage: $0 [build|flash] [left|right]" >&2; exit 1 ;;
