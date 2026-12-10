@@ -2,150 +2,159 @@
  * Dumped from "Adv360 Pro" (serial bb1ba402d5661676) on 2026-12-10T07:54:57.495Z
  * via ZMK Studio RPC. Drop-in replacement for config/adv360.keymap in KinesisCorporation/Adv360-Pro-ZMK.
  */
-#include <behaviors.dtsi>
-#include <dt-bindings/zmk/keys.h>
-#include <dt-bindings/zmk/bt.h>
-#include <dt-bindings/zmk/rgb.h>
+
 #include <dt-bindings/zmk/stp.h>
-#include <dt-bindings/zmk/backlight.h>
-#include <dt-bindings/zmk/pointing.h>
 #include <input/processors.dtsi>
-#include <dt-bindings/zmk/outputs.h>
-#include <dt-bindings/zmk/ext_power.h>
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/backlight.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/pointing.h>
+#include <dt-bindings/zmk/rgb.h>
 
 / {
     behaviors {
-      #include "macros.dtsi"
+        #include "macros.dtsi"
       #include "version.dtsi"
 
-      hm: homerow_mods {
-          compatible = "zmk,behavior-hold-tap";
-          label = "HOMEROW_MODS";
-          #binding-cells = <2>;
-          tapping-term-ms = <200>;
-          quick_tap_ms = <175>;
-          flavor = "tap-preferred";
-          bindings = <&kp>, <&kp>;
-      };
+        hm: homerow_mods {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HOMEROW_MODS";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            quick_tap_ms = <175>;
+            flavor = "tap-preferred";
+            bindings = <&kp>, <&kp>;
+        };
 
-      // MouseBeta I/J/K/L: tap+hold = normal speed, double-tap+hold = 2x speed.
-      td_mmv_up: td_mmv_up {
-          compatible = "zmk,behavior-tap-dance";
-          #binding-cells = <0>;
-          tapping-term-ms = <150>;
-          bindings = <&mmv MOVE_UP>, <&mmv MOVE_Y(-1200)>;
-      };
-      td_mmv_down: td_mmv_down {
-          compatible = "zmk,behavior-tap-dance";
-          #binding-cells = <0>;
-          tapping-term-ms = <150>;
-          bindings = <&mmv MOVE_DOWN>, <&mmv MOVE_Y(1200)>;
-      };
-      td_mmv_left: td_mmv_left {
-          compatible = "zmk,behavior-tap-dance";
-          #binding-cells = <0>;
-          tapping-term-ms = <150>;
-          bindings = <&mmv MOVE_LEFT>, <&mmv MOVE_X(-1200)>;
-      };
-      td_mmv_right: td_mmv_right {
-          compatible = "zmk,behavior-tap-dance";
-          #binding-cells = <0>;
-          tapping-term-ms = <150>;
-          bindings = <&mmv MOVE_RIGHT>, <&mmv MOVE_X(1200)>;
-      };
+        // MouseBeta I/J/K/L: tap+hold = normal speed, double-tap+hold = 2x speed.
+
+        td_mmv_up: td_mmv_up {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <150>;
+            bindings = <&mmv MOVE_UP>, <&mmv MOVE_Y(-1200)>;
+        };
+
+        td_mmv_down: td_mmv_down {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <150>;
+            bindings = <&mmv MOVE_DOWN>, <&mmv MOVE_Y(1200)>;
+        };
+
+        td_mmv_left: td_mmv_left {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <150>;
+            bindings = <&mmv MOVE_LEFT>, <&mmv MOVE_X(-1200)>;
+        };
+
+        td_mmv_right: td_mmv_right {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <150>;
+            bindings = <&mmv MOVE_RIGHT>, <&mmv MOVE_X(1200)>;
+        };
     };
 
-  keymap {
-    compatible = "zmk,keymap";
+    keymap {
+        compatible = "zmk,keymap";
 
-    default_layer {
-      display-name = "Base";
-      bindings = <
-        &kp EQUAL       &kp N1          &kp N2          &kp N3          &kp N4          &kp N5          &kp LC(UP)         &mo 3           &kp N6          &kp N7          &kp N8          &kp N9          &kp N0          &kp MINUS
-        &kp TAB         &kp Q           &kp W           &kp E           &kp R           &kp T           &kp GRAVE          &tog 5          &kp Y           &kp U           &kp I           &kp O           &kp P           &kp BSLH
-        &kp ESC         &kp A           &kp S           &kp D           &kp F           &kp G           &lt 2 SPACE        &kp LGUI        &kp LALT        &kp RALT        &kp RGUI           &kp LC(UP)      &kp H           &kp J           &kp K           &kp L           &kp SEMI        &kp SQT
-        &kp LSHFT       &kp Z           &kp X           &kp C           &kp V           &kp B              &kp HOME        &kp PG_UP          &kp N           &kp M           &kp COMMA       &kp DOT         &kp FSLH        &kp RSHFT
-        &kp LCTRL       &kp LALT        &kp LGUI        &kp LEFT        &kp RIGHT          &kp BSPC        &kp DEL         &kp END         &kp PG_DN       &lt 4 ENTER     &lt 1 SPACE        &kp DOWN        &kp UP          &kp LBKT        &kp RBKT        &mo 5
-      >;
-    };
+        default_layer {
+            display-name = "Base";
+            bindings = <
+&kp EQUAL  &kp N1    &kp N2    &kp N3    &kp N4     &kp N5  &kp LC(UP)                                                                        &mo 3       &kp N6  &kp N7    &kp N8     &kp N9    &kp N0    &kp MINUS
+&kp TAB    &kp Q     &kp W     &kp E     &kp R      &kp T   &kp GRAVE                                                                         &tog 5      &kp Y   &kp U     &kp I      &kp O     &kp P     &kp BSLH
+&kp ESC    &kp A     &kp S     &kp D     &kp F      &kp G   &lt 2 SPACE            &kp LGUI  &kp LALT    &kp RALT   &kp RGUI                  &kp LC(UP)  &kp H   &kp J     &kp K      &kp L     &kp SEMI  &kp SQT
+&kp LSHFT  &kp Z     &kp X     &kp C     &kp V      &kp B                                    &kp HOME    &kp PG_UP                                        &kp N   &kp M     &kp COMMA  &kp DOT   &kp FSLH  &kp RSHFT
+&kp LCTRL  &kp LALT  &kp LGUI  &kp LEFT  &kp RIGHT                       &kp BSPC  &kp DEL   &kp END     &kp PG_DN  &lt 4 ENTER  &lt 1 SPACE                      &kp DOWN  &kp UP     &kp LBKT  &kp RBKT  &mo 5
+            >;
+        };
 
-    keypad {
-      display-name = "Kp";
-      bindings = <
-        &kp EQUAL       &kp N1          &kp N2          &kp N3          &kp N4          &kp N5          &trans             &mo 3           &kp N6          &kp KP_NUM      &kp KP_EQUAL    &kp KP_DIVIDE   &kp KP_MULTIPLY &kp MINUS
-        &kp TAB         &kp Q           &kp W           &kp E           &kp R           &kp T           &none              &none           &kp Y           &trans          &trans          &trans          &trans          &kp BSLH
-        &kp ESC         &kp A           &kp S           &kp D           &kp F           &kp G           &none              &kp LCTRL       &kp LALT        &kp LGUI        &kp RCTRL          &none           &kp LEFT        &kp DOWN        &kp UP          &kp RIGHT       &kp KP_PLUS     &kp SQT
-        &kp LSHFT       &kp Z           &kp X           &kp C           &kp V           &kp B              &kp HOME        &kp PG_UP          &kp N           &kp KP_N1       &kp KP_N2       &kp KP_N3       &kp KP_ENTER    &kp RSHFT
-        &mo 2           &kp GRAVE       &kp CAPS        &kp LEFT        &kp RIGHT          &kp BSPC        &kp DEL         &kp END         &kp PG_DN       &kp ENTER       &kp KP_N0          &kp UP          &kp DOWN        &kp KP_DOT      &kp RBKT        &mo 2
-      >;
-    };
+        keypad {
+            display-name = "Kp";
+            bindings = <
+&kp EQUAL  &kp N1     &kp N2    &kp N3    &kp N4     &kp N5  &trans                                                                    &mo 3  &kp N6    &kp KP_NUM  &kp KP_EQUAL  &kp KP_DIVIDE  &kp KP_MULTIPLY  &kp MINUS
+&kp TAB    &kp Q      &kp W     &kp E     &kp R      &kp T   &none                                                                     &none  &kp Y     &trans      &trans        &trans         &trans           &kp BSLH
+&kp ESC    &kp A      &kp S     &kp D     &kp F      &kp G   &none             &kp LCTRL  &kp LALT    &kp LGUI   &kp RCTRL             &none  &kp LEFT  &kp DOWN    &kp UP        &kp RIGHT      &kp KP_PLUS      &kp SQT
+&kp LSHFT  &kp Z      &kp X     &kp C     &kp V      &kp B                                &kp HOME    &kp PG_UP                               &kp N     &kp KP_N1   &kp KP_N2     &kp KP_N3      &kp KP_ENTER     &kp RSHFT
+&mo 2      &kp GRAVE  &kp CAPS  &kp LEFT  &kp RIGHT                  &kp BSPC  &kp DEL    &kp END     &kp PG_DN  &kp ENTER  &kp KP_N0                   &kp UP      &kp DOWN      &kp KP_DOT     &kp RBKT         &mo 2
+            >;
+        };
 
-    fn {
-      display-name = "Fn";
-      bindings = <
-        &kp F1          &kp F2          &kp F3          &kp F4          &kp F5          &kp F6          &none              &mo 3           &kp F7          &kp F8          &kp F9          &kp F10         &kp F11         &kp F12
-        &trans          &trans          &trans          &trans          &trans          &trans          &none              &none           &kp C_PREV      &kp C_PP        &kp C_NEXT      &kp C_MUTE      &kp C_VOL_DN    &kp C_VOL_UP
-        &trans          &trans          &trans          &trans          &trans          &trans          &none              &trans          &trans          &trans          &trans             &none           &trans          &trans          &trans          &trans          &trans          &trans
-        &trans          &trans          &trans          &trans          &trans          &trans             &trans          &trans             &trans          &trans          &trans          &trans          &trans          &trans
-        &trans          &trans          &trans          &trans          &trans             &trans          &trans          &trans          &trans          &trans          &trans             &trans          &trans          &trans          &trans          &trans
-      >;
-    };
+        fn {
+            display-name = "Fn";
+            bindings = <
+&kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6  &none                                                    &mo 3  &kp F7      &kp F8    &kp F9      &kp F10     &kp F11       &kp F12
+&trans  &trans  &trans  &trans  &trans  &trans  &none                                                    &none  &kp C_PREV  &kp C_PP  &kp C_NEXT  &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP
+&trans  &trans  &trans  &trans  &trans  &trans  &none          &trans  &trans    &trans  &trans          &none  &trans      &trans    &trans      &trans      &trans        &trans
+&trans  &trans  &trans  &trans  &trans  &trans                         &trans    &trans                         &trans      &trans    &trans      &trans      &trans        &trans
+&trans  &trans  &trans  &trans  &trans                 &trans  &trans  &trans    &trans  &trans  &trans                     &trans    &trans      &trans      &trans        &trans
+            >;
+        };
 
-    mod {
-      display-name = "Mod";
-      bindings = <
-        &to 0           &bt BT_SEL 0    &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3    &bt BT_SEL 4    &trans             &trans          &none           &none           &none           &none           &none           &none
-        &none           &none           &none           &none           &none           &none           &bootloader        &bootloader     &none           &none           &none           &none           &none           &none
-        &studio_unlock  &none           &none           &none           &none           &none           &none              &none           &none           &bt BT_CLR      &none              &stp STP_BAT    &none           &none           &none           &none           &none           &none
-        &none           &none           &none           &none           &macro_ver      &none              &none           &none              &none           &none           &mkp MB2        &none           &none           &none
-        &none           &none           &none           &none           &none              &none           &none           &none           &none           &bl BL_TOG      &rgb_ug RGB_TOG    &bl BL_INC      &bl BL_DEC      &none           &none           &none
-      >;
-    };
+        mod {
+            display-name = "Mod";
+            bindings = <
+&to 0           &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &trans                                                                       &trans        &none  &none       &none       &none  &none  &none
+&none           &none         &none         &none         &none         &none         &bootloader                                                                  &bootloader   &none  &none       &none       &none  &none  &none
+&studio_unlock  &none         &none         &none         &none         &none         &none               &none  &none    &bt BT_CLR  &none                        &stp STP_BAT  &none  &none       &none       &none  &none  &none
+&none           &none         &none         &none         &macro_ver    &none                                    &none    &none                                                  &none  &none       &mkp MB2    &none  &none  &none
+&none           &none         &none         &none         &none                                    &none  &none  &none    &none       &bl BL_TOG  &rgb_ug RGB_TOG                       &bl BL_INC  &bl BL_DEC  &none  &none  &none
+            >;
+        };
 
-    mousebeta {
-      display-name = "MouseBeta";
-      bindings = <
-        &kp EQUAL        &kp N1           &kp N2           &kp N3           &kp N4           &kp N5           &none               &mo 3            &kp N6           &kp N7           &mkp MB3         &kp N9           &kp N0           &kp MINUS
-        &kp TAB          &kp Q            &kp W            &kp E            &kp R            &kp T            &none               &none            &msc SCRL_UP     &mkp MB1         &td_mmv_up      &mkp MB2         &kp P            &kp BSLH
-        &kp ESC          &kp A            &kp S            &kp D            &kp F            &kp G            &none               &kp LGUI         &kp LALT         &kp LCTRL        &mo 6                &none            &msc SCRL_DOWN   &td_mmv_left    &td_mmv_down    &td_mmv_right   &kp SEMI         &kp SQT
-        &kp LSHFT        &kp Z            &kp X            &kp C            &kp V            &kp B               &kp HOME         &kp PG_UP           &mkp MB1         &kp M            &kp COMMA        &kp K_APP        &kp FSLH         &kp RSHFT
-        &kp LCTRL        &kp GRAVE        &kp CAPS         &kp LEFT         &kp RIGHT           &kp BSPC         &kp DEL          &kp END          &kp PG_DN        &kp ENTER        &kp SPACE           &kp DOWN         &kp UP           &kp LBKT         &kp RBKT         &mo 2
-      >;
-    };
+        mousebeta {
+            display-name = "MouseBeta";
+            bindings = <
+&kp EQUAL  &kp N1     &kp N2    &kp N3    &kp N4     &kp N5  &none                                                                   &mo 3  &kp N6          &kp N7        &mkp MB3      &kp N9         &kp N0    &kp MINUS
+&kp TAB    &kp Q      &kp W     &kp E     &kp R      &kp T   &none                                                                   &none  &msc SCRL_UP    &mkp MB1      &td_mmv_up    &mkp MB2       &kp P     &kp BSLH
+&kp ESC    &kp A      &kp S     &kp D     &kp F      &kp G   &none            &kp LGUI  &kp LALT    &kp LCTRL  &mo 6                 &none  &msc SCRL_DOWN  &td_mmv_left  &td_mmv_down  &td_mmv_right  &kp SEMI  &kp SQT
+&kp LSHFT  &kp Z      &kp X     &kp C     &kp V      &kp B                              &kp HOME    &kp PG_UP                               &mkp MB1        &kp M         &kp COMMA     &kp K_APP      &kp FSLH  &kp RSHFT
+&kp LCTRL  &kp GRAVE  &kp CAPS  &kp LEFT  &kp RIGHT                 &kp BSPC  &kp DEL   &kp END     &kp PG_DN  &kp ENTER  &kp SPACE                         &kp DOWN      &kp UP        &kp LBKT       &kp RBKT  &mo 2
+            >;
+        };
 
-    red {
-      display-name = "Red";
-      bindings = <
-        &kp EQUAL       &kp N1          &kp N2          &kp N3          &kp N4          &kp N5          &kp LC(UP)         &mo 3           &kp C_PREV      &kp C_PP        &kp C_NEXT      &kp K_MUTE      &kp C_VOL_DN    &kp C_VOL_UP
-        &kp TAB         &kp Q           &kp W           &kp E           &kp R           &kp T           &kp GRAVE          &tog 5          &kp C_RW        &kp C_SLOW      &kp C_SLOW2     &kp C_REPEAT    &kp C_FF        &kp BSLH
-        &kp ESC         &kp A           &kp S           &kp D           &kp F           &kp G           &lt 2 SPACE        &kp LCTRL       &kp LALT        &kp LGUI        &kp RCTRL          &kp LC(UP)      &kp H           &kp J           &kp K           &kp L           &kp SEMI        &kp SQT
-        &kp LSHFT       &kp Z           &kp X           &kp C           &kp V           &kp B              &kp HOME        &kp PG_UP          &kp N           &kp M           &kp COMMA       &kp DOT         &kp FSLH        &kp RSHFT
-        &kp LCTRL       &kp GRAVE       &kp CAPS        &kp LEFT        &kp RIGHT          &kp BSPC        &kp DEL         &kp END         &kp PG_DN       &lt 4 ENTER     &lt 1 SPACE        &kp DOWN        &kp UP          &kp LBKT        &kp RBKT        &none
-      >;
-    };
+        red {
+            display-name = "Red";
+            bindings = <
+&kp EQUAL  &kp N1     &kp N2    &kp N3    &kp N4     &kp N5  &kp LC(UP)                                                                         &mo 3       &kp C_PREV  &kp C_PP    &kp C_NEXT   &kp K_MUTE    &kp C_VOL_DN  &kp C_VOL_UP
+&kp TAB    &kp Q      &kp W     &kp E     &kp R      &kp T   &kp GRAVE                                                                          &tog 5      &kp C_RW    &kp C_SLOW  &kp C_SLOW2  &kp C_REPEAT  &kp C_FF      &kp BSLH
+&kp ESC    &kp A      &kp S     &kp D     &kp F      &kp G   &lt 2 SPACE            &kp LCTRL  &kp LALT    &kp LGUI   &kp RCTRL                 &kp LC(UP)  &kp H       &kp J       &kp K        &kp L         &kp SEMI      &kp SQT
+&kp LSHFT  &kp Z      &kp X     &kp C     &kp V      &kp B                                     &kp HOME    &kp PG_UP                                        &kp N       &kp M       &kp COMMA    &kp DOT       &kp FSLH      &kp RSHFT
+&kp LCTRL  &kp GRAVE  &kp CAPS  &kp LEFT  &kp RIGHT                       &kp BSPC  &kp DEL    &kp END     &kp PG_DN  &lt 4 ENTER  &lt 1 SPACE                          &kp DOWN    &kp UP       &kp LBKT      &kp RBKT      &none
+            >;
+        };
 
-    mouse_fast {
-      display-name = "MouseFast";
-      bindings = <
-        &trans &trans &trans &trans &trans &trans &trans    &trans &trans &trans &trans &trans &trans &trans
-        &trans &trans &trans &trans &trans &trans &trans    &trans &trans &trans &trans &trans &trans &trans
-        &trans &trans &trans &trans &trans &trans &trans    &trans &trans &trans &trans    &trans &trans &trans &trans &trans &trans &trans
-        &trans &trans &trans &trans &trans &trans    &trans &trans    &trans &trans &trans &trans &trans &trans
-        &trans &trans &trans &trans &trans    &trans &trans &trans &trans &trans &trans    &trans &trans &trans &trans &trans
-      >;
-    };
+        mouse_fast {
+            display-name = "MouseFast";
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans                                                    &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans                                                    &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans    &trans  &trans          &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                          &trans    &trans                          &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans                  &trans  &trans  &trans    &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
 
-    extra_cyan {
-      display-name = "Cyan";
-      status = "reserved";
+        extra_cyan {
+            display-name = "Cyan";
+            status = "reserved";
+        };
     };
-  };
 };
 
 // Holding Right Cmd on MouseBeta activates MouseFast (layer 6), which doubles pointer speed.
+
 &mmv_input_listener {
     mouse_fast {
         layers = <6>;
         input-processors = <&zip_xy_scaler 2 1>;
     };
 };
+
+// Personal macros/combos live in config/private.dtsi, which is gitignored. The build skips it when absent.
+#if __has_include("private.dtsi")
+#include "private.dtsi"
+#endif

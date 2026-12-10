@@ -19,6 +19,12 @@ VOLUME=/Volumes/ADV360PRO
 
 build() {
   local side=${1:-left}
+  if [ -f config/private.dtsi ] && ! grep -q '#include "private.dtsi"' config/adv360.keymap; then
+    echo "config/private.dtsi exists but config/adv360.keymap no longer includes it (Keymap Editor may have dropped it)." >&2
+    echo "Re-add these lines at the end of config/adv360.keymap:" >&2
+    printf '#if __has_include("private.dtsi")\n#include "private.dtsi"\n#endif\n' >&2
+    exit 1
+  fi
   local studio=()
   [ "$side" = left ] && studio=(-S studio-rpc-usb-uart -- -DZMK_CONFIG="$ROOT/config" -DCONFIG_ZMK_STUDIO=y)
   [ "$side" = right ] && studio=(-- -DZMK_CONFIG="$ROOT/config")
