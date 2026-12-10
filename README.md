@@ -69,6 +69,21 @@ The built docker container and compiled firmware files can be deleted with `make
 
 Creating the docker container takes some time. Therefore `make clean_firmware` can be used to only clean firmware without removing the docker container. Similarly `make clean_image` can be used to remove the docker container without removing compiled firmware files.
 
+## Building natively on macOS (bin/local.sh)
+
+`bin/local.sh` builds the Clique (ZMK Studio) firmware without Docker, then flashes the left half and resets the keymap Studio saved. It needs a one-time setup:
+
+```sh
+brew install cmake ninja dtc gperf ccache
+python3 -m venv .venv && .venv/bin/pip install west 'setuptools<81' protobuf grpcio-tools
+.venv/bin/west init -l config && .venv/bin/west update && .venv/bin/west zephyr-export
+.venv/bin/pip install -r zephyr/scripts/requirements-base.txt
+# Zephyr SDK 0.16.8 minimal bundle + arm-zephyr-eabi toolchain, extracted to ~/zephyr-sdk-0.16.8, then:
+cmake -P ~/zephyr-sdk-0.16.8/cmake/zephyr_sdk_export.cmake
+```
+
+Usage: `bin/local.sh` builds, flashes and verifies the left half. Subcommands: `build [left|right]`, `flash [left|right]`, `verify`. The keymap reset and verification use the local adv360-layout-dump tool, a ZMK Studio client (`DUMP_TOOL`, default `~/dev/adv360-layout-dump`). Press Mod + Esc (`&studio_unlock`) when asked.
+
 ## Flashing firmware
 
 Follow the programming instruction on page 8 of the [Quick Start Guide](https://kinesis-ergo.com/wp-content/uploads/Advantage360-Professional-QSG-v8-25-22.pdf) to flash the firmware.
